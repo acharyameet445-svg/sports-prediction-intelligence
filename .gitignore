@@ -1,0 +1,13 @@
+node_modules/
+data/raw/
+data/*.db
+data/*.db-*
+data/reports/
+.env
+.cloud-attachments/
+.freebuff/
+*.log
+.DS_Store
+
+# Local copy of the specification PDF text (not part of the repository)
+docs/specification.txt

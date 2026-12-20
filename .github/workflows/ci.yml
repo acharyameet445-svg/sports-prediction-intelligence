@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Unit and leakage tests
+        run: bun test tests/metrics.test.ts tests/model.test.ts
+      - name: Fetch open data (for integration tests)
+        run: bun run fetch-data
+      - name: Integration tests
+        run: bun test tests/api.test.ts

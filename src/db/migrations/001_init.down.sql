@@ -1,0 +1,17 @@
+-- 001_init.down.sql : reverses 001_init.up.sql
+DROP TRIGGER IF EXISTS predictions_no_delete;
+DROP TRIGGER IF EXISTS predictions_immutable;
+DROP TABLE IF EXISTS reports;
+DROP TABLE IF EXISTS prediction_evaluations;
+DROP TABLE IF EXISTS predictions;
+DROP TABLE IF EXISTS model_approvals;
+DROP TABLE IF EXISTS model_runs;
+DROP TABLE IF EXISTS datasets;
+DROP TABLE IF EXISTS licence_register;
+DROP TABLE IF EXISTS providers;
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS teams;
+DROP TABLE IF EXISTS competitions;
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS users;

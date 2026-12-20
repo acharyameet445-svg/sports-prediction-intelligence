@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AI Sports & Gaming Prediction Intelligence Platform - probability-based pre-match football analysis with transparent validation." />
+    <title>Sports Prediction Intelligence</title>
+    <link rel="stylesheet" href="/styles.css?v=0.1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!-- Age gate (Section 3.3 of the specification) -->
+    <div id="age-gate" class="overlay" role="dialog" aria-modal="true" aria-labelledby="age-title" hidden>
+      <div class="modal age-modal">
+        <h1 id="age-title">Age confirmation</h1>
+        <p>
+          This platform presents <strong>statistical analysis and probability estimates</strong> of sports events for
+          information, education and research.
+        </p>
+        <ul>
+          <li>It is <strong>not</strong> betting advice and it does not show odds, tips or stake suggestions.</li>
+          <li>No prediction is guaranteed. Probabilities can be wrong.</li>
+          <li>You must be <strong>18 or older</strong> (or the higher legal age in your region) to use this site.</li>
+        </ul>
+        <div id="age-actions" class="modal-actions">
+          <button id="age-confirm" class="btn primary" type="button">I am 18 or older - continue</button>
+          <button id="age-decline" class="btn ghost" type="button">I am under 18</button>
+        </div>
+        <p id="age-decline-msg" class="muted" hidden>
+          Access requires age confirmation. If gambling is affecting you or someone you know, see the help resources on our
+          <a href="#/legal/responsible-use">responsible use page</a>.
+        </p>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="#/overview" aria-label="Sports Prediction Intelligence home">
+        <span class="brand-mark" aria-hidden="true">SPI</span>
+        <span class="brand-text">Sports Prediction <em>Intelligence</em></span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+      <div class="topbar-right">
+        <button id="theme-toggle" class="btn ghost small" type="button" aria-label="Toggle colour theme">Theme</button>
+        <div id="auth-area" class="auth-area"></div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <p class="loading">Loading...</p>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="disclaimer" id="footer-disclaimer">
+          Statistical analysis only. Probabilities are estimates, not guarantees. This is not betting advice.
+        </p>
+        <nav class="footer-links" aria-label="Legal and information links">
+          <a href="#/legal/disclaimer">Disclaimer</a>
+          <a href="#/legal/terms">Terms of Service</a>
+          <a href="#/legal/privacy">Privacy Policy</a>
+          <a href="#/legal/responsible-use">Responsible Use</a>
+          <a href="#/legal/attribution">Data &amp; Licences</a>
+          <a href="#/legal/method">Method &amp; Limitations</a>
+        </nav>
+        <p class="muted small">
+          Football data: football-data.co.uk via github.com/datasets/football-datasets (PDDL-1.0). MVP release - open
+          historical data only, no live feed.
+        </p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/app.js?v=0.1.0"></script>
+  </body>
+</html>
